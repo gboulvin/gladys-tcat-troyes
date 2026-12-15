@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the TCAT Troyes integration, created from the Gladys JavaScript template.
+- TCAT Troyes device fed by the open GTFS-Realtime feeds: active alerts and next departure at a configured stop.
+- `new_alert` scene trigger, `refresh_network` scene action and `network_status` dashboard widget.
+- Manifest and documentation in English, French, German and Spanish; cloud transport, France only.
+
+### Removed
+
+- The template's demo devices (weather station, switch, light, plug, motion sensor, camera), its Open-Meteo driver, and their manifest entries, tests and documentation.
+
+### Changed
+
+- Checked the SDK: `@gladysassistant/integration-sdk` was already at its latest version (0.16.1).
 
 [Unreleased]: https://github.com/gboulvin/gladys-tcat-troyes/commits/main

@@ -3,79 +3,83 @@
   "type": "device",
   "name": "TCAT Troyes",
   "description": {
-    "en": "Réseau de Troyes",
-    "fr": "Intégration TCAT Troyes pour Gladys Assistant.",
-    "de": "TCAT Troyes-Integration für Gladys Assistant.",
-    "es": "Integración de TCAT Troyes para Gladys Assistant."
+    "en": "Alerts, vehicles and next departures of the TCAT bus network in Troyes",
+    "fr": "Alertes, véhicules et prochains passages du réseau de bus TCAT de Troyes",
+    "de": "Meldungen, Fahrzeuge und nächste Abfahrten des TCAT-Busnetzes in Troyes",
+    "es": "Alertas, vehículos y próximas salidas de la red de autobuses TCAT de Troyes"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-tcat-troyes:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-tcat-troyes/main/cover.png",
   "categories": ["transport"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Reads the open real-time data of the TCAT network (Troyes Champagne Métropole). No account, no API key. To follow the next departure at a stop, enter its GTFS stop identifier.",
+        "fr": "Lit les données temps réel ouvertes du réseau TCAT (Troyes Champagne Métropole). Pas de compte, pas de clé d'API. Pour suivre le prochain passage à un arrêt, saisissez son identifiant GTFS.",
+        "de": "Liest die offenen Echtzeitdaten des TCAT-Netzes (Troyes Champagne Métropole). Kein Konto, kein API-Schlüssel. Für die nächste Abfahrt an einer Haltestelle deren GTFS-Kennung eingeben.",
+        "es": "Lee los datos abiertos en tiempo real de la red TCAT (Troyes Champagne Métropole). Sin cuenta ni clave de API. Para seguir la próxima salida en una parada, indique su identificador GTFS."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://transport.data.gouv.fr/datasets/donnees-tcat-troyes-champagne-metropole-1",
+          "label": {
+            "en": "TCAT open data",
+            "fr": "Données ouvertes TCAT",
+            "de": "TCAT-Open-Data",
+            "es": "Datos abiertos TCAT"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "stop_id",
+      "type": "string",
+      "label": {
+        "en": "Stop identifier",
+        "fr": "Identifiant d'arrêt",
+        "de": "Haltestellen-Kennung",
+        "es": "Identificador de parada"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "GTFS stop_id of the stop to follow (optional). Leave empty to skip the next departure.",
+        "fr": "stop_id GTFS de l'arrêt à suivre (facultatif). Laissez vide pour ignorer le prochain passage.",
+        "de": "GTFS-stop_id der zu verfolgenden Haltestelle (optional). Leer lassen, um die nächste Abfahrt zu ignorieren.",
+        "es": "stop_id GTFS de la parada a seguir (opcional). Déjelo vacío para omitir la próxima salida."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "placeholder": {
+        "en": "e.g. a stop_id from the TCAT GTFS file",
+        "fr": "ex. un stop_id du fichier GTFS TCAT",
+        "de": "z. B. eine stop_id aus der TCAT-GTFS-Datei",
+        "es": "p. ej. un stop_id del archivo GTFS de TCAT"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": ""
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the feeds are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des flux, en secondes (une minute minimum).",
+        "de": "Wie oft die Feeds gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los feeds, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +89,220 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_feeds",
+      "label": {
+        "en": "Test the TCAT feeds",
+        "fr": "Tester les flux TCAT",
+        "de": "TCAT-Feeds testen",
+        "es": "Probar los feeds TCAT"
+      },
+      "timeout_seconds": 45
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_alert",
+      "label": {
+        "en": "New TCAT alert",
+        "fr": "Nouvelle alerte TCAT",
+        "de": "Neue TCAT-Meldung",
+        "es": "Nueva alerta TCAT"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new service alert appeared on the TCAT network.",
+        "fr": "Une nouvelle alerte de service est apparue sur le réseau TCAT.",
+        "de": "Eine neue Störungsmeldung ist im TCAT-Netz aufgetaucht.",
+        "es": "Ha aparecido una nueva alerta de servicio en la red TCAT."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "effect",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Effect",
+            "fr": "Effet",
+            "de": "Auswirkung",
+            "es": "Efecto"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "NO_SERVICE",
+              "label": {
+                "en": "No service",
+                "fr": "Service interrompu",
+                "de": "Kein Betrieb",
+                "es": "Sin servicio"
+              }
+            },
+            {
+              "value": "REDUCED_SERVICE",
+              "label": {
+                "en": "Reduced service",
+                "fr": "Service réduit",
+                "de": "Eingeschränkter Betrieb",
+                "es": "Servicio reducido"
+              }
+            },
+            {
+              "value": "SIGNIFICANT_DELAYS",
+              "label": {
+                "en": "Significant delays",
+                "fr": "Retards importants",
+                "de": "Erhebliche Verspätungen",
+                "es": "Retrasos importantes"
+              }
+            },
+            {
+              "value": "DETOUR",
+              "label": {
+                "en": "Detour",
+                "fr": "Déviation",
+                "de": "Umleitung",
+                "es": "Desvío"
+              }
+            },
+            {
+              "value": "MODIFIED_SERVICE",
+              "label": {
+                "en": "Modified service",
+                "fr": "Service modifié",
+                "de": "Geänderter Betrieb",
+                "es": "Servicio modificado"
+              }
+            },
+            {
+              "value": "STOP_MOVED",
+              "label": {
+                "en": "Stop moved",
+                "fr": "Arrêt déplacé",
+                "de": "Haltestelle verlegt",
+                "es": "Parada trasladada"
+              }
+            },
+            {
+              "value": "OTHER_EFFECT",
+              "label": {
+                "en": "Other",
+                "fr": "Autre",
+                "de": "Sonstiges",
+                "es": "Otro"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "effect",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Effect",
+            "fr": "Effet",
+            "de": "Auswirkung",
+            "es": "Efecto"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Lines",
+            "fr": "Lignes",
+            "de": "Linien",
+            "es": "Líneas"
+          }
+        },
+        {
+          "key": "header",
+          "type": "string",
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
+        },
+        {
+          "key": "description",
+          "type": "string",
+          "label": {
+            "en": "Description",
+            "fr": "Description",
+            "de": "Beschreibung",
+            "es": "Descripción"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_network",
+      "label": {
+        "en": "Refresh the TCAT network",
+        "fr": "Actualiser le réseau TCAT",
+        "de": "TCAT-Netz aktualisieren",
+        "es": "Actualizar la red TCAT"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Reads the feeds now and returns the alerts, vehicles and next departure.",
+        "fr": "Lit les flux maintenant et renvoie alertes, véhicules et prochain passage.",
+        "de": "Liest die Feeds jetzt und liefert Meldungen, Fahrzeuge und nächste Abfahrt.",
+        "es": "Lee los feeds ahora y devuelve alertas, vehículos y próxima salida."
+      },
+      "timeout_seconds": 45,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "alerts",
+          "type": "number",
+          "label": {
+            "en": "Active alerts",
+            "fr": "Alertes actives",
+            "de": "Aktive Meldungen",
+            "es": "Alertas activas"
+          }
+        },
+        {
+          "key": "vehicles",
+          "type": "number",
+          "label": {
+            "en": "Vehicles",
+            "fr": "Véhicules",
+            "de": "Fahrzeuge",
+            "es": "Vehículos"
+          }
+        },
+        {
+          "key": "next_departure",
+          "type": "number",
+          "label": {
+            "en": "Next departure (min, -1 if none)",
+            "fr": "Prochain passage (min, -1 si aucun)",
+            "de": "Nächste Abfahrt (Min., -1 wenn keine)",
+            "es": "Próxima salida (min, -1 si ninguna)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "network_status",
+      "label": {
+        "en": "TCAT network",
+        "fr": "Réseau TCAT",
+        "de": "TCAT-Netz",
+        "es": "Red TCAT"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Active alerts, vehicles in service and next departure at your stop.",
+        "fr": "Alertes actives, véhicules en service et prochain passage à votre arrêt.",
+        "de": "Aktive Meldungen, Fahrzeuge im Einsatz und nächste Abfahrt an Ihrer Haltestelle.",
+        "es": "Alertas activas, vehículos en servicio y próxima salida en su parada."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 45
     }
-  ]
+  ],
+  "countries": ["FR"]
 }

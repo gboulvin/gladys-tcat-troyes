@@ -1,6 +1,6 @@
 {
   "name": "gladys-tcat-troyes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "TCAT Troyes bus network integration for Gladys Assistant.",
   "type": "module",

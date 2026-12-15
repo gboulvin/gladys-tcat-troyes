@@ -1,12 +1,10 @@
 # TCAT Troyes
 
-Réseau de Troyes
+Alerts, vehicles and next departures of the TCAT bus network in Troyes (France), from the open GTFS-Realtime feeds. Cloud, no account, no API key.
 
 _Intégration TCAT Troyes pour Gladys Assistant._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
-
-> Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-tcat-troyes/issues).
 
 ## Install
 
